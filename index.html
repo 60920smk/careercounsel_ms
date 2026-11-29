@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고교 마트 진로 유형 찾기 | 영파여자중학교</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+
+      --r-color: #d97706; --r-bg: #fef3c7; --r-border: #fcd34d;
+      --i-color: #2563eb; --i-bg: #dbeafe; --i-border: #93c5fd;
+      --a-color: #9333ea; --a-bg: #f3e8ff; --a-border: #d8b4fe;
+      --s-color: #059669; --s-bg: #d1fae5; --s-border: #6ee7b7;
+      --e-color: #e11d48; --e-bg: #ffe4e6; --e-border: #fda4af;
+      --c-color: #475569; --c-bg: #f1f5f9; --c-border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hidden { display: none !important; }
+
+    /* 공통 헤더 */
+    .student-header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: white;
+      padding: 28px 20px 36px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.18);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .student-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .student-header p {
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: -20px auto 40px;
+      padding: 0 16px;
+    }
+
+    /* 진행률 바 */
+    .progress-bar-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      border: 1px solid var(--border);
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 마트 카드 */
+    .mart-card {
+      background: var(--card);
+      border-radius: 20px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .mart-header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .mart-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mart-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .mart-name {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .mart-count {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+    }
+
+    .question-list {
+      padding: 10px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+      user-select: none;
+    }
+    .q-item:hover {
+      background: #f8fafc;
+    }
+    .q-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .q-item.checked {
+      border-color: var(--primary);
+      background: #eef2ff;
+      font-weight: 600;
+    }
+    .q-text {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* 버튼 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 16px 24px;
+      font-size: 16px;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; transform: none; }
+
+    .btn-outline {
+      background: white;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 12px 18px;
+      font-size: 14px;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    /* 결과 화면 */
+    .result-card {
+      background: white;
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .result-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .result-main-title {
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .result-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .score-bars {
+      text-align: left;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .score-row:last-child { margin-bottom: 0; }
+    .score-label { width: 88px; font-weight: 700; flex-shrink: 0; }
+    .score-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+    .score-val { width: 34px; text-align: right; font-weight: 800; }
+
+    .jobs-box {
+      text-align: left;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+    }
+    .jobs-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .job-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .job-tag {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* 공동 1순위 선택 영역 */
+    .tie-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .tie-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+    .tie-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tie-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: white;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tie-chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .sent-banner {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 28px;
+      padding-bottom: 24px;
+      user-select: none;
+    }
+
+    /* ================= 교사용 대시보드 ================= */
+    .teacher-wrap {
+      min-height: 100vh;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px 28px 36px;
+    }
+    .t-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 22px;
+    }
+    .t-title-area h1 {
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .live-dot {
+      width: 11px;
+      height: 11px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .t-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    .t-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .t-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .t-btn:hover { background: rgba(255,255,255,0.16); }
+    .t-btn.accent { background: #4f46e5; border-color: #6366f1; }
+    .t-btn.accent:hover { background: #4338ca; }
+    .t-btn.danger { background: rgba(225, 29, 72, 0.2); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    .t-btn.danger:hover { background: rgba(225, 29, 72, 0.35); }
+
+    .t-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px) {
+      .t-grid { grid-template-columns: 1fr; }
+    }
+
+    .t-panel {
+      background: #1e293b;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .t-panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .t-panel-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .toggle-group {
+      display: inline-flex;
+      background: #0f172a;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .toggle-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: #4f46e5;
+      color: white;
+    }
+
+    /* 대형 워드클라우드 */
+    .wordcloud-stage {
+      flex: 1;
+      min-height: 430px;
+      background: radial-gradient(circle at center, #26334d 0%, #162033 100%);
+      border-radius: 18px;
+      padding: 28px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      align-content: center;
+      gap: 16px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .wc-word {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 18px;
+      font-weight: 900;
+      line-height: 1.15;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      text-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .wc-meta {
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.9;
+      margin-top: 4px;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: #f8fafc;
+    }
+    .wc-empty {
+      color: #94a3b8;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* 교사용 우측 통계 */
+    .stat-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-box-label { font-size: 12px; color: #94a3b8; font-weight: 600; }
+    .stat-box-val { font-size: 26px; font-weight: 900; margin-top: 4px; color: #38bdf8; }
+
+    .t-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      justify-content: center;
+    }
+    .t-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .t-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .t-bar-track {
+      height: 16px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .t-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* QR 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-card {
+      background: white;
+      color: var(--text);
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .modal-card h2 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+    .modal-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .qr-img-box {
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 18px;
+      display: inline-block;
+      border: 2px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .qr-url-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eef2ff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      word-break: break-all;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== 1. 학생용 화면 (기본) ===================== -->
+  <div id="studentView">
+    <header class="student-header">
+      <div class="badge">2026 고교학점제 워크북 6~7쪽</div>
+      <h1>고교 마트 진로 유형 찾기</h1>
+      <p>나를 나타내는 문항에 모두 체크하고, 나의 1순위 마트 입구를 찾아보세요!</p>
+    </header>
+
+    <main class="container">
+      <!-- 체크리스트 섹션 -->
+      <div id="checklistSection">
+        <div class="progress-bar-card">
+          <div class="progress-top">
+            <span>체크한 문항 수</span>
+            <span id="checkedCountText" style="color: var(--primary);">0 / 36개</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="martListContainer"></div>
+
+        <button id="showResultBtn" class="btn btn-primary" onclick="calculateResult()">
+          나의 진로 마트 입구 확인하기
+        </button>
+      </div>
+
+      <!-- 결과 및 전송 섹션 -->
+      <div id="resultSection" class="hidden">
+        <div class="result-card">
+          <div class="result-eyebrow">나의 1순위 고교 마트 입구 오픈!</div>
+          <h2 id="resultMainTitle" class="result-main-title"></h2>
+          <p id="resultSubDesc" class="result-desc"></p>
+
+          <div class="score-bars" id="studentScoreBars"></div>
+
+          <div class="jobs-box">
+            <h4>이 입구와 통하는 추천 직업</h4>
+            <div class="job-tags" id="recommendedJobs"></div>
+          </div>
+
+          <!-- 공동 1순위일 때만 표시 -->
+          <div id="tieSelectorBox" class="tie-box hidden">
+            <h4>공동 1순위가 나왔어요! 스크린에 어떤 결과를 보낼까요?</h4>
+            <p style="font-size: 12px; color: #78350f;">융합형으로 모두 함께 보내거나, 더 끌리는 대표 마트 1개를 고를 수 있어요.</p>
+            <div class="tie-options" id="tieOptions"></div>
+          </div>
+
+          <div id="sentBanner" class="sent-banner hidden">
+            전송 완료! 선생님 화면의 실시간 워드클라우드를 확인해 보세요.
+          </div>
+
+          <button id="sendResultBtn" class="btn btn-primary" onclick="submitToScreen()" style="margin-bottom: 10px;">
+            진로 마트 체크결과 보내기
+          </button>
+          <button class="btn btn-outline" onclick="backToChecklist()" style="width: 100%;">
+            다시 체크하기
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-note" id="secretFooter">영파여자중학교 진로진학상담</div>
+    </main>
+  </div>
+
+  <!-- ===================== 2. 교사용 실시간 대시보드 (?mode=teacher) ===================== -->
+  <div id="teacherView" class="teacher-wrap hidden">
+    <header class="t-header">
+      <div class="t-title-area">
+        <h1><span class="live-dot"></span> 영파여중 3학년 진로 마트 실시간 워드클라우드</h1>
+        <div class="t-sub" id="connectionStatusText">연결 상태 확인 중...</div>
+      </div>
+      <div class="t-controls">
+        <button class="t-btn accent" onclick="openQrModal()">QR코드 크게 보기</button>
+        <button class="t-btn" onclick="addSampleData()">샘플 20명 추가</button>
+        <button class="t-btn" onclick="fetchTeacherData()">새로고침</button>
+        <button class="t-btn" onclick="downloadCSV()">CSV 다운로드</button>
+        <button class="t-btn danger" onclick="resetAllData()">전체 초기화</button>
+      </div>
+    </header>
+
+    <div class="t-grid">
+      <!-- 좌측: 대형 워드클라우드 -->
+      <section class="t-panel">
+        <div class="t-panel-top">
+          <div class="t-panel-title">우리 학년 진로 마트 워드클라우드</div>
+          <div class="toggle-group">
+            <button id="modeSingleBtn" class="toggle-btn active" onclick="setCloudMode('single')">6대 유형 집계</button>
+            <button id="modeFusionBtn" class="toggle-btn" onclick="setCloudMode('fusion')">융합형 포함</button>
+          </div>
+        </div>
+        <div id="wordcloudStage" class="wordcloud-stage">
+          <div class="wc-empty">학생들이 진로 마트 체크결과를 보내면<br>이곳에 실시간 워드클라우드가 그려집니다.</div>
+        </div>
+      </section>
+
+      <!-- 우측: 참여 현황 및 유형별 분포 -->
+      <section class="t-panel">
+        <div class="t-panel-top">
+          <div class="t-panel-title">실시간 응답 분포</div>
+        </div>
+        <div class="stat-summary">
+          <div class="stat-box">
+            <div class="stat-box-label">총 응답 학생 수</div>
+            <div class="stat-box-val" id="totalRespCount">0명</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">최다 선택 마트</div>
+            <div class="stat-box-val" id="topMartName" style="font-size: 20px; color: #fbbf24;">-</div>
+          </div>
+        </div>
+        <div id="teacherBars" class="t-bars"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- QR 모달 -->
+  <div id="qrModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeQrModal()">
+    <div class="modal-card">
+      <h2>학생 접속용 QR코드</h2>
+      <p>휴대폰 카메라로 스캔하여 진로 마트 체크리스트에 참여하세요!</p>
+      <div class="qr-img-box">
+        <img id="qrImage" src="" alt="학생용 QR코드" width="240" height="240" style="display:block;" />
+      </div>
+      <div class="qr-url-text" id="studentUrlDisplay"></div>
+      <button class="btn btn-primary" onclick="closeQrModal()">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // [선생님 설정 영역]
+    // 구글 시트(Google Apps Script) 웹 앱 URL을 아래 따옴표 안에 붙여넣으면
+    // 80명 학생의 결과가 3초마다 실시간으로 워드클라우드에 자동 반영됩니다.
+    // 비워두면 브라우저 내부(리허설 모드)로 작동합니다.
+    // =========================================================================
+    const GAS_WEBAPP_URL = "";
+
+    // 워크북 6~7쪽 원문 6대 진로 마트 데이터 (총 36문항)
+    const MARTS = [
+      {
+        id: 'R',
+        name: '현실형 마트',
+        short: '현실형',
+        emoji: '🛠️',
+        color: '#d97706',
+        lightBg: '#fef3c7',
+        border: '#fcd34d',
+        wcColor: '#fbbf24',
+        questions: [
+          '손으로 무언가를 만들거나 고치는 걸 좋아한다.',
+          '몸을 움직이는 활동이 재미있다.',
+          '기계, 도구, 장비에 관심이 많은 편이다.',
+          '운동이나 실습 과목이 재미있다.',
+          '복잡한 설명을 듣기보다 직접 해보는 걸 좋아한다.',
+          '야외 활동, 체험 학습이 재미있다.'
+        ],
+        jobs: ['비행기 조종사', '요리사', '경찰관', '항공기정비원', '운동경기심판', '소방관', '동물보호보안관', '군인', '촬영기사', '운동선수']
+      },
+      {
+        id: 'I',
+        name: '탐구형 마트',
+        short: '탐구형',
+        emoji: '🔬',
+        color: '#2563eb',
+        lightBg: '#dbeafe',
+        border: '#93c5fd',
+        wcColor: '#60a5fa',
+        questions: [
+          '궁금한 건 끝까지 파고드는 편이다.',
+          '수학, 과학처럼 원리를 알아내는 걸 좋아한다.',
+          '스스로 자료를 찾고 공부하는 걸 좋아한다.',
+          '실험, 관찰 활동이 재미있다.',
+          '책, 다큐멘터리를 보면 재미있다.',
+          '논리적으로 문제를 해결하는 걸 잘한다.'
+        ],
+        jobs: ['프로파일러', '수의사', '무인항공시스템개발자', '심리학연구원', '빅데이터 전문가', '로봇 윤리학자', '천문학 연구원', '의사', '신약개발연구원']
+      },
+      {
+        id: 'A',
+        name: '예술형 마트',
+        short: '예술형',
+        emoji: '🎨',
+        color: '#9333ea',
+        lightBg: '#f3e8ff',
+        border: '#d8b4fe',
+        wcColor: '#c084fc',
+        questions: [
+          '그림 그리기, 글쓰기, 음악 듣기 활동을 좋아한다.',
+          '내 감정을 솔직히 표현하는 편이다.',
+          '상상력이 풍부하다는 말을 자주 듣는 편이다.',
+          '자유로운 분위기에서 일할 때 더 잘하는 편이다.',
+          '독특하고 새로운 것을 만들어내는 걸 좋아한다.',
+          '색, 소리, 디자인에 민감한 편이다.'
+        ],
+        jobs: ['제품디자이너', '연주가', '화가', '모델', '웹툰작가', '연기자', '패션디자이너', '가수']
+      },
+      {
+        id: 'S',
+        name: '사회형 마트',
+        short: '사회형',
+        emoji: '🤝',
+        color: '#059669',
+        lightBg: '#d1fae5',
+        border: '#6ee7b7',
+        wcColor: '#34d399',
+        questions: [
+          '친구의 고민을 잘 들어주는 편이다.',
+          '누군가를 도와줄 때 보람을 느끼는 편이다.',
+          '발표나 토론 활동이 재미있다.',
+          '다른 사람의 입장을 잘 이해하는 편이다.',
+          '봉사 활동에 관심이 많은 편이다.',
+          '여럿이 협동해서 활동하는 걸 좋아한다.'
+        ],
+        jobs: ['사회복지사', '승무원', '간호사', '노년플래너', '상담전문가', '노무사', '사회단체활동가', '교사', '스포츠심리상담사']
+      },
+      {
+        id: 'E',
+        name: '기업형 마트',
+        short: '기업형',
+        emoji: '🚀',
+        color: '#e11d48',
+        lightBg: '#ffe4e6',
+        border: '#fda4af',
+        wcColor: '#fb7185',
+        questions: [
+          '리더 역할을 맡는 것이 편하다.',
+          '계획을 세우고 실천하는 걸 좋아한다.',
+          '내 의견을 자신 있게 말하는 편이다.',
+          '경쟁에서 이기고 싶다는 욕심이 있는 편이다.',
+          '사람들을 설득하거나 이끄는 걸 좋아한다.',
+          '목표를 이루기 위해 도전하는 걸 좋아한다.'
+        ],
+        jobs: ['쇼핑호스트', '외교관', '캐스팅디렉터', '방송연출가', '국제개발협력전문가', '금융자산운용가', '스포츠감독', '기업임원']
+      },
+      {
+        id: 'C',
+        name: '관습형 마트',
+        short: '관습형',
+        emoji: '📋',
+        color: '#475569',
+        lightBg: '#f1f5f9',
+        border: '#cbd5e1',
+        wcColor: '#cbd5e1',
+        questions: [
+          '계획표를 세우고 그대로 실천하는 걸 좋아한다.',
+          '정리정돈이 잘 되어 있는 공간을 좋아한다.',
+          '자료를 정리하거나 문서를 만드는 걸 좋아한다.',
+          '규칙을 잘 지키는 편이다.',
+          '반복적인 일도 성실히 해내는 편이다.',
+          '숫자나 표, 목록을 보는 게 어렵지 않은 편이다.'
+        ],
+        jobs: ['회계사', '법무사', '판사', '출판편집자', '도선사', '사서', '식품가공검사원', '항공교통관제사']
+      }
+    ];
+
+    const LOCAL_STORAGE_KEY = 'yeongpa_career_mart_responses_v2';
+    let currentScores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+    let topMartIds = [];
+    let selectedPayloadLabel = '';
+    let selectedPayloadTypes = [];
+    let cloudMode = 'single'; // 'single' | 'fusion'
+    let teacherResponses = [];
+    let pollingTimer = null;
+
+    // URL 파라미터 확인 (?mode=teacher 일 때만 교사 화면 표시)
+    const params = new URLSearchParams(window.location.search);
+    const isTeacherMode = params.get('mode') === 'teacher';
+
+    function init() {
+      if (isTeacherMode) {
+        document.getElementById('studentView').classList.add('hidden');
+        document.getElementById('teacherView').classList.remove('hidden');
+        initTeacherMode();
+      } else {
+        document.getElementById('studentView').classList.remove('hidden');
+        document.getElementById('teacherView').classList.add('hidden');
+        renderStudentChecklist();
+        setupSecretTeacherTrigger();
+      }
+    }
+
+    // 미리보기/테스트용 숨겨진 진입 (푸터 5회 빠른 클릭)
+    function setupSecretTeacherTrigger() {
+      let clicks = 0;
+      let timer = null;
+      const footer = document.getElementById('secretFooter');
+      footer.addEventListener('click', () => {
+        clicks++;
+        clearTimeout(timer);
+        if (clicks >= 5) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('mode', 'teacher');
+          window.location.href = url.toString();
+        }
+        timer = setTimeout(() => { clicks = 0; }, 1200);
+      });
+    }
+
+    // ==================== 학생용 로직 ====================
+    function renderStudentChecklist() {
+      const container = document.getElementById('martListContainer');
+      container.innerHTML = MARTS.map(mart => `
+        <section class="mart-card" style="border-color: ${mart.border};">
+          <div class="mart-header" style="background: ${mart.lightBg};">
+            <div class="mart-title-wrap">
+              <div class="mart-icon" style="background: white; color: ${mart.color};">${mart.emoji}</div>
+              <div class="mart-name" style="color: ${mart.color};">${mart.name}</div>
+            </div>
+            <div class="mart-count" id="count-${mart.id}" style="color: ${mart.color};">0 / 6</div>
+          </div>
+          <div class="question-list">
+            ${mart.questions.map((q, idx) => `
+              <label class="q-item" id="label-${mart.id}-${idx}">
+                <input type="checkbox" data-mart="${mart.id}" onchange="onCheckChange(this, '${mart.id}', ${idx})" />
+                <span class="q-text">${q}</span>
+              </label>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function onCheckChange(checkbox, martId, idx) {
+      const label = document.getElementById(`label-${martId}-${idx}`);
+      if (checkbox.checked) label.classList.add('checked');
+      else label.classList.remove('checked');
+
+      const allChecked = document.querySelectorAll('#martListContainer input[type="checkbox"]:checked').length;
+      document.getElementById('checkedCountText').textContent = `${allChecked} / 36개`;
+      document.getElementById('progressFill').style.width = `${(allChecked / 36) * 100}%`;
+
+      const martChecked = document.querySelectorAll(`#martListContainer input[data-mart="${martId}"]:checked`).length;
+      document.getElementById(`count-${martId}`).textContent = `${martChecked} / 6`;
+    }
+
+    function calculateResult() {
+      currentScores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      let total = 0;
+      MARTS.forEach(m => {
+        const cnt = document.querySelectorAll(`#martListContainer input[data-mart="${m.id}"]:checked`).length;
+        currentScores[m.id] = cnt;
+        total += cnt;
+      });
+
+      if (total === 0) {
+        alert('나를 나타내는 문항에 1개 이상 체크해 주세요!');
+        return;
+      }
+
+      const maxScore = Math.max(...Object.values(currentScores));
+      topMartIds = MARTS.filter(m => currentScores[m.id] === maxScore).map(m => m.id);
+      const topMarts = topMartIds.map(id => MARTS.find(m => m.id === id));
+
+      // 제목 & 설명
+      const titleEl = document.getElementById('resultMainTitle');
+      const descEl = document.getElementById('resultSubDesc');
+      if (topMarts.length === 1) {
+        titleEl.textContent = `${topMarts[0].emoji} ${topMarts[0].name}`;
+        titleEl.style.color = topMarts[0].color;
+        descEl.textContent = `${maxScore}개 체크! 나의 흥미와 적성이 가장 잘 통하는 입구예요.`;
+      } else {
+        titleEl.textContent = topMarts.map(m => `${m.emoji} ${m.short}`).join(' + ') + ' 융합형';
+        titleEl.style.color = '#4f46e5';
+        descEl.textContent = `공동 1순위(${maxScore}개)로 다양한 재능을 함께 가지고 있어요!`;
+      }
+
+      // 6개 영역 점수 막대
+      const sorted = [...MARTS].sort((a, b) => currentScores[b.id] - currentScores[a.id]);
+      document.getElementById('studentScoreBars').innerHTML = sorted.map(m => {
+        const sc = currentScores[m.id];
+        const pct = Math.round((sc / 6) * 100);
+        return `
+          <div class="score-row">
+            <div class="score-label" style="color:${m.color};">${m.emoji} ${m.short}</div>
+            <div class="score-track">
+              <div class="score-fill" style="width:${pct}%; background:${m.color};"></div>
+            </div>
+            <div class="score-val">${sc}개</div>
+          </div>
+        `;
+      }).join('');
+
+      // 추천 직업
+      const jobsSet = new Set();
+      topMarts.forEach(m => m.jobs.forEach(j => jobsSet.add(j)));
+      document.getElementById('recommendedJobs').innerHTML = Array.from(jobsSet)
+        .map(j => `<span class="job-tag">#${j}</span>`).join('');
+
+      // 공동 1순위 선택 옵션
+      const tieBox = document.getElementById('tieSelectorBox');
+      const tieOptions = document.getElementById('tieOptions');
+      if (topMarts.length > 1) {
+        tieBox.classList.remove('hidden');
+        const fusionLabel = topMarts.map(m => m.short).join('·') + ' 융합형';
+        selectedPayloadLabel = fusionLabel;
+        selectedPayloadTypes = [...topMartIds];
+
+        let html = `<button class="tie-chip active" onclick="selectTieOption(this, '${fusionLabel}', '${topMartIds.join(',')}')">모두 함께 (${fusionLabel})</button>`;
+        topMarts.forEach(m => {
+          html += `<button class="tie-chip" onclick="selectTieOption(this, '${m.name}', '${m.id}')">${m.emoji} ${m.name}만 보내기</button>`;
+        });
+        tieOptions.innerHTML = html;
+      } else {
+        tieBox.classList.add('hidden');
+        selectedPayloadLabel = topMarts[0].name;
+        selectedPayloadTypes = [topMarts[0].id];
+      }
+
+      // 전송 상태 초기화
+      document.getElementById('sentBanner').classList.add('hidden');
+      const sendBtn = document.getElementById('sendResultBtn');
+      sendBtn.disabled = false;
+      sendBtn.textContent = '진로 마트 체크결과 보내기';
+
+      document.getElementById('checklistSection').classList.add('hidden');
+      document.getElementById('resultSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectTieOption(btn, label, typesCsv) {
+      document.querySelectorAll('.tie-chip').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      selectedPayloadLabel = label;
+      selectedPayloadTypes = typesCsv.split(',');
+    }
+
+    function backToChecklist() {
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('checklistSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function submitToScreen() {
+      const sendBtn = document.getElementById('sendResultBtn');
+      sendBtn.disabled = true;
+      sendBtn.textContent = '전송 중...';
+
+      const record = {
+        timestamp: new Date().toISOString(),
+        label: selectedPayloadLabel,
+        types: selectedPayloadTypes,
+        scores: currentScores
+      };
+
+      try {
+        if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.trim() !== '') {
+          await fetch(GAS_WEBAPP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'submit', data: record })
+          });
+        } else {
+          // 로컬 리허설 모드 저장
+          const list = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+          list.push(record);
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+        }
+
+        document.getElementById('sentBanner').classList.remove('hidden');
+        sendBtn.textContent = '전송 완료!';
+      } catch (err) {
+        alert('전송 중 오류가 발생했습니다. 다시 시도해 주세요.');
+        sendBtn.disabled = false;
+        sendBtn.textContent = '진로 마트 체크결과 보내기';
+      }
+    }
+
+    // ==================== 교사용 대시보드 로직 ====================
+    function initTeacherMode() {
+      const statusEl = document.getElementById('connectionStatusText');
+      if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.trim() !== '') {
+        statusEl.textContent = '구글 시트 실시간 연동 중 (3초마다 자동 업데이트)';
+      } else {
+        statusEl.textContent = '리허설(로컬) 모드 · 구글 시트 URL 연결 시 80명 실시간 집계 활성화';
+      }
+      fetchTeacherData();
+      pollingTimer = setInterval(fetchTeacherData, 3000);
+    }
+
+    async function fetchTeacherData() {
+      try {
+        if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.trim() !== '') {
+          const res = await fetch(`${GAS_WEBAPP_URL}?action=list&t=${Date.now()}`);
+          const json = await res.json();
+          if (Array.isArray(json.data)) {
+            teacherResponses = json.data;
+          }
+        } else {
+          teacherResponses = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        }
+        renderTeacherDashboard();
+      } catch (e) {
+        console.error('데이터 불러오기 오류:', e);
+      }
+    }
+
+    function setCloudMode(mode) {
+      cloudMode = mode;
+      document.getElementById('modeSingleBtn').classList.toggle('active', mode === 'single');
+      document.getElementById('modeFusionBtn').classList.toggle('active', mode === 'fusion');
+      renderTeacherDashboard();
+    }
+
+    function renderTeacherDashboard() {
+      const total = teacherResponses.length;
+      document.getElementById('totalRespCount').textContent = `${total}명`;
+
+      // 6대 유형 집계 (각 응답의 types 배열 기준)
+      const typeCounts = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      const labelCounts = {};
+
+      teacherResponses.forEach(r => {
+        const types = Array.isArray(r.types) ? r.types : (typeof r.types === 'string' ? r.types.split(',') : []);
+        types.forEach(t => { if (typeCounts[t] !== undefined) typeCounts[t]++; });
+
+        const lbl = r.label || (types[0] ? (MARTS.find(m => m.id === types[0])?.name || types[0]) : '기타');
+        labelCounts[lbl] = (labelCounts[lbl] || 0) + 1;
+      });
+
+      // 최다 선택 마트
+      const sortedTypes = [...MARTS].sort((a, b) => typeCounts[b.id] - typeCounts[a.id]);
+      if (total > 0 && typeCounts[sortedTypes[0].id] > 0) {
+        document.getElementById('topMartName').textContent = `${sortedTypes[0].emoji} ${sortedTypes[0].name}`;
+      } else {
+        document.getElementById('topMartName').textContent = '-';
+      }
+
+      // 우측 막대 그래프
+      const totalTypeVotes = Object.values(typeCounts).reduce((a, b) => a + b, 0) || 1;
+      document.getElementById('teacherBars').innerHTML = sortedTypes.map(m => {
+        const cnt = typeCounts[m.id];
+        const pct = total === 0 ? 0 : Math.round((cnt / totalTypeVotes) * 100);
+        return `
+          <div class="t-bar-item">
+            <div class="t-bar-head">
+              <span>${m.emoji} ${m.name}</span>
+              <span style="color:${m.wcColor};">${cnt}표 (${pct}%)</span>
+            </div>
+            <div class="t-bar-track">
+              <div class="t-bar-fill" style="width:${pct}%; background:${m.wcColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 좌측 대형 워드클라우드
+      const stage = document.getElementById('wordcloudStage');
+      if (total === 0) {
+        stage.innerHTML = `<div class="wc-empty">학생들이 진로 마트 체크결과를 보내면<br>이곳에 실시간 워드클라우드가 그려집니다.</div>`;
+        return;
+      }
+
+      let items = [];
+      if (cloudMode === 'single') {
+        items = MARTS.map(m => ({
+          text: `${m.emoji} ${m.name}`,
+          count: typeCounts[m.id],
+          pct: Math.round((typeCounts[m.id] / totalTypeVotes) * 100),
+          color: m.wcColor
+        })).filter(it => it.count > 0);
+      } else {
+        const palette = ['#fbbf24', '#60a5fa', '#c084fc', '#34d399', '#fb7185', '#38bdf8', '#f472b6', '#a3e635'];
+        items = Object.entries(labelCounts).map(([lbl, cnt], idx) => {
+          const matched = MARTS.find(m => lbl.includes(m.name));
+          return {
+            text: matched ? `${matched.emoji} ${lbl}` : `✨ ${lbl}`,
+            count: cnt,
+            pct: Math.round((cnt / total) * 100),
+            color: matched ? matched.wcColor : palette[idx % palette.length]
+          };
+        });
+      }
+
+      // 가운데 큰 단어가 오도록 정렬 후 배치
+      items.sort((a, b) => b.count - a.count);
+      const maxCnt = Math.max(...items.map(i => i.count), 1);
+      const minCnt = Math.min(...items.map(i => i.count), 0);
+
+      stage.innerHTML = items.map(it => {
+        const ratio = maxCnt === minCnt ? 1 : (it.count - minCnt) / (maxCnt - minCnt);
+        const fontSize = Math.round(22 + ratio * 38); // 22px ~ 60px
+        return `
+          <div class="wc-word" style="font-size:${fontSize}px; color:${it.color};">
+            <span>${it.text}</span>
+            <span class="wc-meta">${it.count}명 · ${it.pct}%</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 샘플 20명 추가 (리허설용)
+    async function addSampleData() {
+      const weights = ['S', 'S', 'S', 'I', 'I', 'I', 'A', 'A', 'E', 'E', 'C', 'R'];
+      const samples = [];
+      for (let i = 0; i < 20; i++) {
+        const isFusion = Math.random() < 0.2;
+        if (isFusion) {
+          const t1 = weights[Math.floor(Math.random() * weights.length)];
+          let t2 = weights[Math.floor(Math.random() * weights.length)];
+          while (t2 === t1) t2 = MARTS[Math.floor(Math.random() * MARTS.length)].id;
+          const m1 = MARTS.find(m => m.id === t1);
+          const m2 = MARTS.find(m => m.id === t2);
+          samples.push({
+            timestamp: new Date().toISOString(),
+            label: `${m1.short}·${m2.short} 융합형`,
+            types: [t1, t2],
+            scores: { R: 2, I: 3, A: 3, S: 4, E: 2, C: 1 }
+          });
+        } else {
+          const t = weights[Math.floor(Math.random() * weights.length)];
+          const m = MARTS.find(x => x.id === t);
+          samples.push({
+            timestamp: new Date().toISOString(),
+            label: m.name,
+            types: [t],
+            scores: { R: 2, I: 3, A: 3, S: 4, E: 2, C: 1 }
+          });
+        }
+      }
+
+      if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.trim() !== '') {
+        alert('구글 시트 연동 중에는 학생 휴대폰에서 직접 테스트해 주세요.');
+      } else {
+        const list = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify([...list, ...samples]));
+        fetchTeacherData();
+      }
+    }
+
+    async function resetAllData() {
+      if (!confirm('현재 집계된 모든 응답 데이터를 초기화할까요?')) return;
+      if (GAS_WEBAPP_URL && GAS_WEBAPP_URL.trim() !== '') {
+        await fetch(GAS_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'reset' })
+        });
+        setTimeout(fetchTeacherData, 1000);
+      } else {
+        localStorage.removeItem(LOCAL_STORAGE_KEY);
+        fetchTeacherData();
+      }
+    }
+
+    function downloadCSV() {
+      if (teacherResponses.length === 0) {
+        alert('다운로드할 응답 데이터가 없습니다.');
+        return;
+      }
+      const headers = ['응답시각', '결과유형', '유형코드', '현실형(R)', '탐구형(I)', '예술형(A)', '사회형(S)', '기업형(E)', '관습형(C)'];
+      const rows = teacherResponses.map(r => {
+        const s = r.scores || {};
+        const types = Array.isArray(r.types) ? r.types.join('/') : (r.types || '');
+        return [
+          r.timestamp || '',
+          r.label || '',
+          types,
+          s.R ?? '', s.I ?? '', s.A ?? '', s.S ?? '', s.E ?? '', s.C ?? ''
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      });
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `영파여중_진로마트_결과_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openQrModal() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('mode');
+      const studentUrl = url.toString();
+      document.getElementById('studentUrlDisplay').textContent = studentUrl;
+      document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(studentUrl)}`;
+      document.getElementById('qrModal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.add('hidden');
+    }
+
+    init();
+  </script>
+</body>
+</html>
